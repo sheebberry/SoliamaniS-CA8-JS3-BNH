@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Sheeba Soliamani">
+    <title>Hunter Ninja Bear Game</title>
+    <style>
+        /* font import */
+        @import url('https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;700;900&display=swap');
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: rgb(222, 205, 237);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 20px;
+        }
+
+        /* title */
+        h1 {
+            padding: 20px;
+            border-radius: 10px;
+            background-color: #95deeb;
+            font-family: 'Bangers';
+            font-size: 3rem;
+            letter-spacing: 3px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        /* game results */
+        #gameFinishPage {
+            background: var(--bg-card);
+            background-color: rgb(148, 215, 221);
+            border-radius: 16px;
+            padding: 36px 40px;
+            max-width: 560px;
+            width: 100%;
+            font-size: 1.15rem;
+            text-align: center;
+        }
+
+        /* highting winner */
+        #gameFinishPage .winner-label {
+            display: block;
+            margin-top: 14px;
+            font-size: 1.5rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>Hunter Ninja Bear Game</h1>
+
+    <div id="gameFinishPage">Game results will appear here...</div>
+
+    <script>
+        
+        const gameChoices = ['Hunter', 'Ninja', 'Bear'];
+        
+        let playerName = '';
+        let playerChoice = '';
+        let computerChoice = '';
+        let randomIndex = 0;
+        let choicesSummary = '';
+        let outcomeText = '';
+        let outcomeClass = '';
+        let playAgain = '';
+        let isValidInput = false;
+        let allGameResults = '';
+    
+        playerName = prompt('Welcome to Bear Hunter Ninja! Please enter your name to get started:');
+        
+        // handle cancel button or empty input for player name
+        if (playerName === null) {
+            // player clicked cancel
+            alert('Game cancelled. You clicked Cancel. Please refresh the page to start again.');
+            // stop script execution
+            throw new Error('Player cancelled name entry');
+        } else if (playerName.trim() === '') {
+            // player entered empty string or just whitespace
+            alert('Invalid input. Name cannot be empty. Please refresh the page and enter a valid name.');
+            throw new Error('Player entered empty name');
+        }
+        
+        
+        let greetingMessage = `Hello, ${playerName}! Let's Play !!`;
+        alert(greetingMessage);
+        
+        playAgain = 'yes';
+        
+        while (playAgain.toLowerCase() === 'yes') {
+            
+            isValidInput = false;
+
+            while (!isValidInput) {
+                playerChoice = prompt('Who are you: Hunter, Ninja, or Bear?');
+                
+                if (playerChoice === null) {
+                    alert('Game cancelled. You clicked Cancel. Please refresh the page to start again.');
+                    throw new Error('Player cancelled choice entry');
+                }
+
+                if (playerChoice.trim() === '') {
+                    alert('Invalid input. Choice cannot be empty. Please enter Hunter, Ninja, or Bear.');
+                    continue; 
+                }
+                
+
+                playerChoice = playerChoice.trim().toLowerCase();
+                playerChoice = playerChoice.charAt(0).toUpperCase() + playerChoice.slice(1);
+                
+                let foundMatch = false;
+                for (let i = 0; i < gameChoices.length; i++) {
+                    if (playerChoice === gameChoices[i]) {
+                        foundMatch = true;
+                        break;
+                    }
+                }
+                
+                if (foundMatch) {
+                    isValidInput = true;
+                } else {
+                    alert('Invalid choice. You entered "' + playerChoice + '". Please enter exactly Hunter, Ninja, or Bear.');
+                }
+            }
+
+            randomIndex = Math.floor(Math.random() * gameChoices.length);
+            
+            computerChoice = gameChoices[randomIndex];
+
+            choicesSummary = playerName + ', You picked ' + playerChoice + '! The computer picked ' + computerChoice + '!';
+
+            outcomeText = '';
+            outcomeClass = '';
+            
+            /* output if player picks hunter */
+            switch (playerChoice) {
+                case 'Hunter':
+                    if (computerChoice === 'Hunter') {
+                        outcomeText  = 'It\'s a Tie!';
+                        outcomeClass = 'tie';
+                    } else if (computerChoice === 'Ninja') {
+                        outcomeText  = 'The computer wins! Ninja defeats Hunter!';
+                        outcomeClass = 'lose';
+                    } else if (computerChoice === 'Bear') {
+                        outcomeText  = 'You win! Hunter defeats Bear!';
+                        outcomeClass = 'win';
+                    }
+                    break;
+                
+                /* output if player picks ninja */
+                case 'Ninja':
+                    if (computerChoice === 'Hunter') {
+                        outcomeText  = 'You win! Ninja defeats Hunter!';
+                        outcomeClass = 'win';
+                    } else if (computerChoice === 'Ninja') {
+                        outcomeText  = 'It\'s a Tie!';
+                        outcomeClass = 'tie';
+                    } else if (computerChoice === 'Bear') {
+                        outcomeText  = 'The computer wins! Bear defeats Ninja!';
+                        outcomeClass = 'lose';
+                    }
+                    break;
+                
+                /* output if player picks bear */
+                case 'Bear':
+                    if (computerChoice === 'Hunter') {
+                        outcomeText  = 'The computer wins! Hunter defeats Bear!';
+                        outcomeClass = 'lose';
+                    } else if (computerChoice === 'Ninja') {
+                        outcomeText  = 'You win! Bear defeats Ninja!';
+                        outcomeClass = 'win';
+                    } else if (computerChoice === 'Bear') {
+                        outcomeText  = 'It\'s a Tie!';
+                        outcomeClass = 'tie';
+                    }
+                    break;
+                
+                default:
+                    outcomeText  = 'Invalid choice entered.';
+                    outcomeClass = 'tie';
+                    break;
+            }
+
+            allGameResults += choicesSummary + ' ' + outcomeText + '\n';
+            
+            console.log(`${playerName}, You picked ${playerChoice} ! The computer picked ${computerChoice} !`);
+            console.log(outcomeText);
+      
+            playAgain = prompt(choicesSummary + '\n' + outcomeText + '\n\nWould you like to play again? (yes/no)');
+            
+            // handle cancel on play again prompt
+            if (playAgain === null) {
+                alert('Game cancelled. You clicked Cancel. Thank you for playing!');
+                playAgain = 'no'; 
+            } else if (playAgain.trim() === '') {
+                alert('No input received. Ending game. Thank you for playing!');
+                playAgain = 'no';
+            }
+            
+        } // end of while loop
+        
+        let finalResults = allGameResults.replace(/\n/g, '<br>');
+        
+        document.getElementById('gameFinishPage').innerHTML = 
+            '<strong>Game Over!</strong><br><br>' + finalResults;
+        
+        console.log('Game completed for player: ' + playerName);
+        
+    </script>
+
+</body>
+</html>
